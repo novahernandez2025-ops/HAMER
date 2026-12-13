@@ -1,21 +1,19 @@
 # HAMER — 3D Game Asset Optimizer
 
-Prototipo web para inspeccionar modelos GLB y preparar recursos 3D para videojuegos, con Unity como destino prioritario.
+HAMER es un optimizador modular de recursos 3D para videojuegos. El destino prioritario es Unity, con compatibilidad prevista para flujos de trabajo de Blender.
 
-## Estado 0.1.0
+## Estado actual: prototipo 0.1.0
 
-- Importación de archivos GLB 2.0.
-- Visualización 3D interactiva en navegador.
-- Análisis local de vértices, triángulos, mallas, materiales, imágenes, nodos, esqueletos y animaciones.
-- El archivo original no se modifica.
+- Importación de modelos GLB 2.0.
+- Visor 3D interactivo en el navegador.
+- Diagnóstico de vértices, triángulos, mallas, primitivas, materiales, nodos, esqueletos, animaciones e imágenes.
+- Análisis local en navegador cuando no se configura una API.
+- API FastAPI inicial para inspección GLB.
+- El archivo original se conserva sin modificaciones.
 
-## Vista web
+## Probar la aplicación
 
-La aplicación se publica mediante GitHub Pages en: https://novahernandez2025-ops.github.io/HAMER/
-
-## Ejecutar localmente
-
-Requisitos: Node.js 20+.
+Requiere Node.js 20 o superior.
 
 ```bash
 cd frontend
@@ -23,22 +21,34 @@ npm install
 npm run dev
 ```
 
-## Arquitectura prevista
+## Arquitectura
 
 - `frontend/`: React, TypeScript, Vite y Three.js.
-- `backend/`: API FastAPI para procesamiento cloud futuro.
-- `processing/`: adaptadores de geometría, texturas y Blender.
-- `ai/`: proveedores de generación de recursos mediante IA.
-- `workers/`: tareas de procesamiento en segundo plano.
+- `backend/`: API FastAPI para validación y análisis.
+- `processing/`: futura optimización de geometría, texturas y adaptadores Blender.
+- `ai/`: futura integración con APIs externas y modelos locales.
+- `workers/`: futura ejecución de tareas pesadas en segundo plano.
 
-## Limitaciones actuales
+## Hoja de ruta
 
-Esta versión analiza GLB en el navegador. Todavía no implementa reducción de polígonos, compresión de texturas, procesamiento cloud ni generación IA. Esas funciones se desarrollarán por etapas.
+1. Optimización de geometría, limpieza de mallas y LOD.
+2. Optimización de texturas PBR y compresión KTX2.
+3. Conversión de formatos FBX/OBJ y exportación.
+4. Gestión de esqueletos y animaciones.
+5. Generación asistida por IA y procesamiento cloud.
 
-## Publicación
+## Vista web
 
-El workflow de GitHub Actions compila `frontend/` y despliega `frontend/dist` en GitHub Pages. En Settings → Pages, selecciona GitHub Actions como fuente de despliegue.
+URL prevista de GitHub Pages: https://novahernandez2025-ops.github.io/HAMER/
+
+La publicación depende de que el workflow de GitHub Actions termine correctamente y de que GitHub Pages esté habilitado con **GitHub Actions** como fuente.
+
+## Limitaciones
+
+La versión 0.1.0 no realiza todavía reducción de polígonos, compresión de texturas, conversión FBX/OBJ, procesamiento cloud ni generación IA. Esas funciones están contempladas en la hoja de ruta.
+
+No almacenes claves API en el frontend ni subas secretos al repositorio.
 
 ## Licencia
 
-Pendiente de elección. No se ha concedido todavía una licencia de redistribución.
+Pendiente de elección. No se ha seleccionado una licencia para redistribución.
